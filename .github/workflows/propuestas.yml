@@ -1,0 +1,32 @@
+name: Comprobar propuestas públicas
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+permissions: {}
+jobs:
+  validar:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      CANDIDATO: ${{ github.event.pull_request.head.sha }}
+      NUM: ${{ github.event.pull_request.number }}
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_CONFIG_NOSYSTEM: "1"
+    steps:
+      - name: Leer solo JSON mediante el validador de la base
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$CANDIDATO" =~ ^[0-9a-f]{40}$ && "$NUM" =~ ^[0-9]+$ ]]
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          git init -q --bare --template= objetos
+          cd objetos
+          git -c fetch.fsckObjects=true fetch -q --no-tags --no-recurse-submodules --depth=1 \
+            "https://github.com/${GITHUB_REPOSITORY}.git" "$BASE" "refs/pull/$NUM/head:refs/heads/candidato"
+          test "$(git rev-parse refs/heads/candidato)" = "$CANDIDATO"
+          git cat-file blob "$BASE:tools/validar.py" > ../control.py
+          python3 -IB ../control.py --pr "$BASE" "$CANDIDATO"
