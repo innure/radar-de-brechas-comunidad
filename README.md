@@ -17,4 +17,4 @@
 2. Elige un formulario o sigue la [guía de pull requests](CONTRIBUTING.md). Para un aviso, aporta un comunicado oficial o una noticia de un medio fiable.
 3. El equipo contrastará la fuente y el alcance. Una rectificación se vincula al incidente original. Si propones una mejora, explica qué intentabas hacer y qué resultado esperabas.
 
-Este repositorio reúne las aportaciones de la comunidad y sus formularios públicos. La incorporación al [portal](https://radardebrechas.es/metodologia/) se revisa por separado. Aceptar una PR aquí no publica nada en la web.
+Este repositorio reúne las aportaciones de la comunidad y su herramienta de validación. La incorporación al [portal](https://radardebrechas.es/metodologia/) se revisa por separado. Aceptar una PR aquí no publica nada en la web.
