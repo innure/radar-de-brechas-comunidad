@@ -1,0 +1,52 @@
+name: Incidente o corrección
+description: Aporta una fuente pública sobre un incidente, una ampliación o un desmentido.
+title: "[Aviso] "
+body:
+  - type: markdown
+    attributes:
+      value: "**Esta propuesta será pública.** No incluyas información personal, mensajes recibidos, capturas, adjuntos ni enlaces a datos filtrados."
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de aviso
+      options:
+        - Incidente nuevo
+        - Ampliación
+        - Corrección o desmentido
+    validations:
+      required: true
+  - type: input
+    id: entidad
+    attributes:
+      label: Entidad y servicio
+      description: Si existe una ficha, indica también su identificador.
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Enlace público al comunicado o a la noticia
+      description: URL HTTPS directa, sin parámetros personales ni acortadores.
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha de publicación de la fuente
+      description: Si la fuente no indica el día, escribe «Sin fecha».
+    validations:
+      required: true
+  - type: textarea
+    id: alcance
+    attributes:
+      label: ¿Qué se sabe y qué sigue sin confirmar?
+      description: Separa las fechas del incidente y la detección. Explica qué ha cambiado y si hay una rectificación.
+    validations:
+      required: true
+  - type: checkboxes
+    id: revision
+    attributes:
+      label: Revisión antes de publicar
+      options:
+        - label: He buscado duplicados y solo incluyo información pública sin datos personales ni adjuntos.
+          required: true
