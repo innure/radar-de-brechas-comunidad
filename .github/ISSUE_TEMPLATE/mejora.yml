@@ -1,0 +1,26 @@
+name: Propuesta de mejora
+description: Sugiere cambios en la navegación, accesibilidad, contenido o funciones del radar.
+title: "[Mejora] "
+body:
+  - type: markdown
+    attributes:
+      value: "**Tu propuesta será pública.** Describe el caso con datos ficticios. No adjuntes capturas ni documentos."
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué intentabas hacer y qué dificultad encontraste?
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Qué cambio propones y cómo comprobarías que funciona?
+    validations:
+      required: true
+  - type: checkboxes
+    id: revision
+    attributes:
+      label: Revisión antes de publicar
+      options:
+        - label: He buscado propuestas similares y no incluyo datos personales ni archivos adjuntos.
+          required: true

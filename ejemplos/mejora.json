@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "titulo": "Distinguir las rectificaciones",
+  "problema": "Al volver a una ficha cuesta localizar el último cambio.",
+  "propuesta": "Mostrar primero la rectificación con su fecha y mantener el historial completo."
+}
